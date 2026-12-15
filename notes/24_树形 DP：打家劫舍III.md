@@ -136,35 +136,21 @@ flowchart TD
 ## 6. 可直接提交 LeetCode 的 Python 代码  `03:32 – 04:49`
 
 ```python
-from typing import List, Optional
-
-
-# Definition for a binary tree node.
-# class TreeNode:
-#     def __init__(self, val=0, left=None, right=None):
-#         self.val = val
-#         self.left = left
-#         self.right = right
-
 class Solution:
     def rob(self, root: Optional[TreeNode]) -> int:
-        # 返回 (选择 node 的最优值, 不选择 node 的最优值)
-        def dfs(node: Optional[TreeNode]) -> tuple[int, int]:
-            if node is None:
-                return 0, 0
+        def dfs(node: Optional[TreeNode]) -> Tuple[int, int]:
+            if node is None:  # 递归边界
+                return 0, 0  # 没有节点，怎么选都是 0
+            l_rob, l_not_rob = dfs(node.left)  # 递归左子树
+            r_rob, r_not_rob = dfs(node.right)  # 递归右子树
+            rob = l_not_rob + r_not_rob + node.val  # 选
+            not_rob = max(l_rob, l_not_rob) + max(r_rob, r_not_rob)  # 不选
+            return rob, not_rob
 
-            left_rob, left_skip = dfs(node.left)
-            right_rob, right_skip = dfs(node.right)
-
-            rob_node = left_skip + right_skip + node.val
-            skip_node = (
-                max(left_rob, left_skip)
-                + max(right_rob, right_skip)
-            )
-            return rob_node, skip_node
-
-        return max(dfs(root))
+        return max(dfs(root))  # 根节点选或不选的最大值
 ```
+
+> 📎 代码出处：[灵茶山艾府 题解](https://leetcode.cn/problems/house-robber-iii/solutions/shi-pin-ru-he-si-kao-shu-xing-dppythonja-a7t1/) —— 与视频讲解同源，可直接提交
 
 其中 `List` 按统一 Python 提交模板导入；本题参数实际使用的是 `Optional[TreeNode]`。
 
@@ -195,7 +181,7 @@ class Solution:
 - **选择当前节点时误取儿子的最大值：**父子不能同时选，此时只能加 `left_skip + right_skip`，不能加 `max(...)`。
 - **不选当前节点时强制选择儿子：**不选父节点只表示儿子“可以选”，不是“必须选”；必须比较儿子的两个状态。
 - **空节点返回单个 `0`：**调用方需要解包两个状态，空节点必须返回 `(0, 0)`。
-- **漏掉当前节点值：**`rob_node` 中要加 `node.val`，`skip_node` 中不能加。
+- **漏掉当前节点值：**`rob` 中要加 `node.val`，`not_rob` 中不能加。
 - **最终直接返回某个固定状态：**根节点没有父节点约束，应返回 `max(rob_root, skip_root)`。
 - **重复递归：**不要为计算两个状态分别调用同一儿子的 `dfs`，否则会重复遍历。一次解包后复用即可。
 - **只分析平衡树的栈空间：**题目不保证平衡，最坏情况是一条链，递归栈为 `O(n)`。
