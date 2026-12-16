@@ -135,6 +135,8 @@ flowchart TD
 
 ## 6. 可直接提交 LeetCode 的 Python 代码  `03:32 – 04:49`
 
+> 视频函数 · 05:02
+
 ```python
 class Solution:
     def rob(self, root: Optional[TreeNode]) -> int:
@@ -148,8 +150,6 @@ class Solution:
             return rob, not_rob
         return max(dfs(root))
 ```
-
-> 📎 代码出处：[灵茶山艾府 题解](https://leetcode.cn/problems/house-robber-iii/solutions/shi-pin-ru-he-si-kao-shu-xing-dppythonja-a7t1/) —— 与视频讲解同源，可直接提交
 
 其中 `List` 按统一 Python 提交模板导入；本题参数实际使用的是 `Optional[TreeNode]`。
 
